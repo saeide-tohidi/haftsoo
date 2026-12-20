@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هفت‌سو | یادگیری، به شیرینی بازی</title>
+  <meta name="description" content="هفت‌سو مجموعه‌ای از پروژه‌های آموزشی است که یادگیری را مثل بازی، ساده و شیرین می‌کنند." />
+  <meta name="theme-color" content="#0A1240" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="هفت‌سو | یادگیری، به شیرینی بازی" />
+  <meta property="og:description" content="هفت‌سو مجموعه‌ای از پروژه‌های آموزشی است که یادگیری را مثل بازی، ساده و شیرین می‌کنند." />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lapis: { 950: '#0A1240', 900: '#101B52', 800: '#18276B', 700: '#22348A', 500: '#4C5FC7', 300: '#9AA7F0' },
+            firooze: { DEFAULT: '#2EC4B6', light: '#7FE3D8', deep: '#138F84' },
+            saffron: { DEFAULT: '#F5B82E', light: '#FFD978' },
+            anar: { DEFAULT: '#E5484D', light: '#FF8A8E' },
+            mist: '#E9F5F3',
+          },
+          fontFamily: {
+            display: ['Lalezar', 'Vazirmatn', 'sans-serif'],
+            body: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+
+<body class="bg-lapis-950 font-body text-white antialiased">
+  <a href="#main" class="skip-link">رفتن به متن اصلی</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header fixed inset-x-0 top-0 z-40">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+      <a href="#top" class="flex items-center gap-2.5" aria-label="هفت‌سو، برگشتن به بالای صفحه">
+        <img src="/assets/img/logo.svg" alt="" class="h-9 w-9" />
+        <span class="font-display text-2xl leading-none">هفت‌سو</span>
+      </a>
+      <nav class="flex items-center gap-5 text-sm text-white/70 sm:gap-8" aria-label="منوی اصلی">
+        <a href="#mission" class="hover:text-white">مأموریت</a>
+        <a href="#name" class="hidden hover:text-white sm:inline">چرا هفت؟</a>
+        <a href="#beliefs" class="hover:text-white">باورها</a>
+        <a href="/courses/" class="hover:text-white">دوره‌ها</a>
+        <a href="/general/about.html" class="hidden hover:text-white sm:inline">درباره ما</a>
+        <a href="/general/contact.html" class="hidden hover:text-white sm:inline">تماس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section id="top" class="hero relative flex min-h-[100svh] items-center overflow-hidden">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-20 text-center">
+        <div class="hero-hive mx-auto" aria-hidden="true">
+          <div class="hive hive--hero" id="hero-hive"></div>
+        </div>
+        <h1 class="hero-word font-display">هفت‌سو</h1>
+        <p class="hero-line mx-auto mt-2 max-w-xl text-xl leading-10 text-white/80 sm:text-2xl sm:leading-[3rem]">
+          یادگیری، به شیرینی بازی.
+        </p>
+      </div>
+
+      <a href="#mission" class="scroll-cue" aria-label="رفتن به بخش مأموریت">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ Mission ============ -->
+    <section id="mission" class="mission relative overflow-hidden bg-mist text-lapis-950">
+      <div class="mission-pattern" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-5xl px-5 py-28 sm:py-36">
+        <div class="mission-frame">
+          <h2 class="mission-label">مأموریت ما</h2>
+          <p class="mission-text font-display">
+            می‌خواهیم یادگیری برای هر فارسی‌زبان، هر جا که هست، مثل بازی شیرین باشد: قدم‌های کوچک برداری، پیشرفتت را ببینی و از هر مرحله لذت ببری.
+          </p>
+          <div class="mt-12 grid gap-8 text-lg leading-9 text-lapis-900/80 md:grid-cols-2">
+            <p>هفت‌سو خودش یک محصول نیست؛ مجموعه‌ای است که چند پروژهٔ آموزشی جدا در آن ساخته می‌شود. هر پروژه مخاطب و موضوع خودش را دارد، اما هدف همه یکی است.</p>
+            <p>هدف ساده است: آموزش خوب آموزشی است که دلت بخواهد ادامه‌اش بدهی. برای همین از بازی‌ها ایده می‌گیریم تا مسیر طولانی یادگیری کوتاه‌تر و شیرین‌تر شود.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Name ============ -->
+    <section id="name" class="relative py-28 sm:py-36">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-5xl leading-tight sm:text-6xl">چرا هفت؟</h2>
+          <p class="mt-5 text-lg leading-9 text-white/70">
+            در فرهنگ ما هفت نشانهٔ کامل‌بودن است. اسم هفت‌سو هم از سه «هفتِ» آشنا آمده است.
+          </p>
+        </div>
+
+        <div class="mt-20 space-y-24 sm:space-y-28">
+          <article class="story">
+            <div class="story__art" data-art="directions"></div>
+            <div class="story__text">
+              <h3 class="font-display text-4xl sm:text-5xl">هفت سو</h3>
+              <p>همه از یک راه یاد نمی‌گیرند. هر کس از جایی شروع می‌کند و دنبال چیزی است. هفت‌سو یعنی همهٔ جهت‌ها: برای هر مهارت، هر سن و هر سطحی.</p>
+            </div>
+          </article>
+
+          <article class="story story--flip">
+            <div class="story__art" data-art="khan"></div>
+            <div class="story__text">
+              <h3 class="font-display text-4xl sm:text-5xl">هفت‌خوان</h3>
+              <p>در شاهنامه، رستم از هفت مرحلهٔ سخت گذشت تا به هدفش برسد؛ همان هفت‌خوان. یادگرفتن هر مهارت هم مرحله‌های خودش را دارد. ما مسیر را به مرحله‌های کوچک تقسیم می‌کنیم تا گذشتن از هر کدام یک موفقیت باشد.</p>
+            </div>
+          </article>
+
+          <article class="story">
+            <div class="story__art" data-art="valleys"></div>
+            <div class="story__text">
+              <h3 class="font-display text-4xl sm:text-5xl">هفت وادی</h3>
+              <p>در منطق‌الطیر عطار، پرنده‌ها با هم از هفت وادی، یعنی هفت مرحلهٔ یک سفر سخت، می‌گذرند و در پایان می‌فهمند آنچه دنبالش بودند خودشان هستند. یادگیری هم سفری است که کنار هم آسان‌تر می‌شود و در پایانش تواناتر از قبل هستیم.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Beliefs (hive) ============ -->
+    <section id="beliefs" class="beliefs relative overflow-hidden py-28 sm:py-36">
+      <div class="hex-bg" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-5xl leading-tight sm:text-6xl">هفت باور، هفت کاشی</h2>
+          <p class="mt-5 text-lg leading-9 text-white/70">
+            همهٔ پروژه‌های هفت‌سو بر پایهٔ این هفت باور ساخته می‌شوند. هر کاشی یکی از آن‌هاست.
+          </p>
+        </div>
+
+        <div class="mt-14 grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
+          <div class="hive-wrap mx-auto w-full max-w-[470px]">
+            <div class="hive hive--beliefs" id="belief-hive" role="group" aria-label="هفت باور هفت‌سو"></div>
+            <p class="hive-word font-display" aria-hidden="true">هفت‌سو</p>
+          </div>
+
+          <div>
+            <div id="belief-card" class="belief-card" aria-live="polite">
+              <span class="belief-card__gem" data-gem></span>
+              <p class="belief-card__title font-display" data-title>یک کاشی را انتخاب کن</p>
+              <p class="belief-card__desc" data-desc>روی هر کاشی بزن تا رنگ بگیرد و باورش را همین‌جا بخوانی.</p>
+            </div>
+            <div class="mt-6 flex items-center gap-4">
+              <ol class="belief-dots" id="belief-dots" aria-hidden="true"></ol>
+              <span class="text-sm text-white/60" data-lit>هنوز هیچ کاشی‌ای رنگ نشده</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ House of projects ============ -->
+    <section class="house relative overflow-hidden py-28 sm:py-36">
+      <div class="mx-auto max-w-5xl px-5 text-center">
+        <div class="comb mx-auto" id="comb" aria-hidden="true">
+          <svg id="comb-svg" viewBox="0 0 760 440"></svg>
+        </div>
+        <h2 class="mt-10 font-display text-5xl leading-tight sm:text-6xl">هر پروژه، یک کاشی تازه</h2>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-9 text-white/70">
+          هر پروژهٔ هفت‌سو اسم، مخاطب و بازی خودش را دارد. این پروژه‌ها مثل کاشی یکی‌یکی کنار هم می‌نشینند و با هم یک تصویر می‌سازند: مردمی که با لذت یاد می‌گیرند.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Closing ============ -->
+    <section class="closing relative px-5 pb-28">
+      <div class="closing-card relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] px-6 py-20 text-center sm:px-16 sm:py-24">
+        <div class="hex-bg hex-bg--dark" aria-hidden="true"></div>
+        <img src="/assets/img/logo.svg" alt="" class="closing-mark relative mx-auto h-24 w-24" />
+        <blockquote class="relative mx-auto mt-8 max-w-4xl">
+          <p class="closing-quote font-display text-lapis-950">
+            <span>راه یادگیری طولانی است.</span>
+            <span>ما اینجاییم تا از هر قدمش لذت ببری.</span>
+          </p>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-sm text-white/55 sm:flex-row">
+      <div class="flex items-center gap-3">
+        <img src="/assets/img/logo.svg" alt="" class="h-8 w-8" />
+        <span class="font-display text-xl text-white">هفت‌سو</span>
+      </div>
+      <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="پیوندهای پایین صفحه">
+        <a href="/courses/" class="hover:text-white">دوره‌ها</a>
+        <a href="/courses/ai-roadmap.html" class="hover:text-white">از سؤال تا کد</a>
+        <a href="/general/about.html" class="hover:text-white">درباره ما</a>
+        <a href="/general/contact.html" class="hover:text-white">تماس با ما</a>
+        <a href="/general/terms.html" class="hover:text-white">قوانین و مقررات</a>
+      </nav>
+      <p>© <span data-year></span> هفت‌سو. همهٔ حقوق محفوظ است.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

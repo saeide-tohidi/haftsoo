@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    image: haftsoo-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped

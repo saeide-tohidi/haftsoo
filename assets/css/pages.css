@@ -1,0 +1,277 @@
+/* ==========================================================
+   Haftsoo — secondary pages (درباره، تماس، قوانین، دوره‌ها)
+   Builds on the tokens and header/footer from styles.css. Nothing here touches index.html.
+   ========================================================== */
+
+/* Persian numerals for ordered lists */
+@counter-style fa-digits {
+  system: numeric;
+  symbols: "۰" "۱" "۲" "۳" "۴" "۵" "۶" "۷" "۸" "۹";
+  suffix: "  ";
+}
+
+.page-main { padding-top: 6rem; }
+.page-section { padding-block: 2rem; }
+.page-section + .page-section { padding-top: 0; }
+@media (min-width: 640px) { .page-section { padding-block: 2.75rem; } }
+
+/* ---------- Heading block ---------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .8rem;
+  font-weight: 800; font-size: 1rem; color: var(--firooze-light);
+}
+.eyebrow::before {
+  content: ""; width: 16px; height: 18px; clip-path: var(--hex); background: var(--saffron);
+}
+.page-title {
+  margin-top: 1.1rem;
+  font-family: Lalezar, Vazirmatn, sans-serif;
+  font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1.3;
+  text-wrap: balance;
+}
+.page-lead {
+  margin-top: 1.4rem; max-width: 42rem;
+  font-size: 1.2rem; line-height: 2.1; color: rgba(255,255,255,.76);
+}
+
+/* ---------- Breadcrumb ---------- */
+.crumbs { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .92rem; color: rgba(255,255,255,.6); }
+.crumbs a { color: rgba(255,255,255,.75); }
+.crumbs a:hover { color: #fff; }
+.crumbs li + li::before { content: "/"; margin-inline-end: .5rem; color: rgba(255,255,255,.35); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* ---------- Prose ---------- */
+.prose h2 {
+  margin-top: 2rem;
+  font-family: Lalezar, Vazirmatn, sans-serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1.5; color: var(--saffron);
+}
+.prose h3 { margin-top: 1.8rem; font-weight: 800; font-size: 1.2rem; line-height: 1.8; color: #fff; }
+.prose p { margin-top: 1rem; max-width: 44rem; font-size: 1.08rem; line-height: 2.1; color: rgba(255,255,255,.78); }
+.prose p + p { margin-top: .9rem; }
+.prose ul, .prose ol { margin-top: 1rem; max-width: 44rem; display: grid; gap: .75rem; }
+.prose ol { list-style: fa-digits; padding-inline-start: 1.6rem; }
+.prose ol li { padding-inline-start: .3rem; line-height: 2; color: rgba(255,255,255,.78); }
+.prose ol li::marker { color: var(--firooze-light); font-weight: 800; }
+.prose a { color: var(--firooze-light); text-decoration: underline; text-decoration-color: rgba(127,227,216,.45); text-underline-offset: 4px; }
+.prose a:hover { color: #fff; }
+.prose strong { color: #fff; font-weight: 800; }
+
+/* Hexagon bullet list (same hexagon motif as the homepage) */
+.hex-list { display: grid; gap: .9rem; margin-top: 1.2rem; max-width: 44rem; }
+.hex-list li {
+  position: relative; padding-inline-start: 1.9rem;
+  line-height: 2; color: rgba(255,255,255,.78);
+}
+.hex-list li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: .72rem;
+  width: 12px; height: 14px; clip-path: var(--hex); background: var(--firooze);
+}
+.hex-list--saffron li::before { background: var(--saffron); }
+
+/* ---------- Panels & cards (same surface as the homepage belief card) ---------- */
+.panel {
+  border-radius: 2rem; padding: 2rem; border: 1px solid rgba(255,255,255,.1);
+  background: linear-gradient(170deg, rgba(34,52,138,.7), rgba(16,27,82,.7));
+}
+.panel--note { border-color: rgba(245,184,46,.35); }
+.panel h2, .panel h3 { font-family: Lalezar, Vazirmatn, sans-serif; color: var(--saffron); line-height: 1.6; font-size: 1.5rem; }
+.panel p { margin-top: .7rem; line-height: 2.05; color: rgba(255,255,255,.76); }
+
+.panel-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .panel-grid--2 { grid-template-columns: 1fr 1fr; } .panel-grid--3 { grid-template-columns: repeat(3, 1fr); } }
+
+.info-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem;
+  padding-block: 1rem; border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.info-row:last-child { border-bottom: 0; }
+.info-row dt { color: rgba(255,255,255,.6); }
+.info-row dd { font-weight: 700; color: #fff; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .85rem 1.5rem; border-radius: 1rem; font-weight: 800; font-size: 1rem; line-height: 1.4;
+  border: 1px solid transparent; transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+.btn--primary { background: var(--saffron); color: var(--lapis-950); }
+.btn--primary:hover { background: #FFD978; }
+.btn--ghost { border-color: rgba(255,255,255,.22); color: #fff; }
+.btn--ghost:hover { border-color: var(--saffron); color: var(--saffron); }
+.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+
+/* ---------- Placeholders (must be replaced before launch) ---------- */
+.placeholder {
+  display: inline-block; padding: .05rem .55rem; border-radius: .55rem;
+  border: 1px dashed rgba(245,184,46,.75); background: rgba(245,184,46,.1);
+  color: #FFD978; font-weight: 700; font-size: .95em; line-height: 1.9;
+}
+
+/* ---------- Course card ---------- */
+.course-grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+@media (min-width: 768px) { .course-grid { grid-template-columns: repeat(2, 1fr); } }
+.course-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 2rem; border: 1px solid rgba(255,255,255,.1);
+  background: linear-gradient(170deg, rgba(34,52,138,.7), rgba(16,27,82,.7));
+}
+.course-card__art {
+  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9;
+  background: linear-gradient(160deg, var(--lapis-800), var(--lapis-900));
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.course-card__art img { width: 96px; height: 96px; }
+.course-card__body { display: flex; flex: 1; flex-direction: column; padding: 1.75rem 1.75rem 2rem; }
+.course-card__title { font-family: Lalezar, Vazirmatn, sans-serif; font-size: 2rem; line-height: 1.5; color: var(--saffron); }
+.course-card__desc { margin-top: .75rem; line-height: 2.05; color: rgba(255,255,255,.74); }
+.course-card__meta { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tag {
+  display: inline-flex; align-items: center; padding: .3rem .9rem; border-radius: 99px;
+  background: rgba(46,196,182,.14); border: 1px solid rgba(46,196,182,.4);
+  color: var(--firooze-light); font-size: .92rem; font-weight: 700;
+}
+.course-card__link { margin-top: auto; padding-top: 1.75rem; }
+.course-card__link a { font-weight: 800; color: #fff; }
+.course-card__link a:hover { color: var(--saffron); }
+
+/* Empty tile reserved for the next course (keeps the grid ready for additions) */
+.next-tile {
+  display: grid; place-items: center; min-height: 14rem; padding: 2rem; text-align: center;
+  border-radius: 2rem; border: 1px dashed rgba(255,255,255,.22); color: rgba(255,255,255,.55);
+}
+.next-tile__hex { width: 40px; height: 46px; clip-path: var(--hex); background: rgba(255,255,255,.14); margin: 0 auto 1rem; }
+
+/* ---------- Mist band (light section, as on the homepage) ---------- */
+.band-light { background: var(--mist); color: var(--lapis-950); border-radius: 2.5rem; }
+.band-light h2 { color: var(--lapis-950); }
+.band-light h2::after { display: none; }
+.band-light p, .band-light li, .band-light ol li { color: rgba(10,18,64,.8); }
+.band-light ol li::marker { color: var(--firooze-deep); }
+.band-light .hex-list li { color: rgba(10,18,64,.8); }
+.band-light .prose h2 { color: var(--lapis-900); }
+
+/* ---------- Footer links ---------- */
+.footer-nav a:hover { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+
+/* ---------- Course curriculum (open chapter sections, no boxes) ---------- */
+@counter-style fa-plain {
+  system: numeric;
+  symbols: "۰" "۱" "۲" "۳" "۴" "۵" "۶" "۷" "۸" "۹";
+  suffix: "";
+}
+
+.curriculum-summary { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.chapter-list { margin-top: 1.5rem; }
+
+.chapter {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-block: .4rem 1.1rem;
+}
+.chapter:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
+
+.chapter > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 1rem;
+  padding-block: .9rem;
+}
+.chapter > summary::-webkit-details-marker { display: none; }
+.chapter > summary:focus-visible { outline: 3px solid var(--saffron); outline-offset: 4px; border-radius: 8px; }
+
+.chapter__badge {
+  flex: none; display: grid; place-items: center;
+  width: 44px; height: 50px; clip-path: var(--hex);
+  background: linear-gradient(180deg, #FFE7A6 0%, var(--saffron) 60%, #E39A12 100%);
+  color: var(--lapis-950); font-family: Lalezar, Vazirmatn, sans-serif; font-size: 1.2rem; line-height: 1;
+}
+.chapter__head { flex: 1; min-width: 0; }
+.chapter__title { font-family: Lalezar, Vazirmatn, sans-serif; font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.5; color: #fff; }
+.chapter__count { display: block; font-size: .88rem; color: rgba(255,255,255,.55); }
+.chapter__toggle {
+  flex: none; width: 28px; height: 28px; display: grid; place-items: center;
+  color: var(--saffron); font-size: 1.3rem; line-height: 1; font-weight: 700;
+}
+.chapter__toggle::before { content: "+"; }
+.chapter[open] .chapter__toggle::before { content: "−"; }
+
+.lesson-list {
+  list-style: none; margin: 0; padding: .2rem 0 0;
+  display: grid; counter-reset: lesson;
+}
+@media (min-width: 768px) {
+  .lesson-list { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; padding-inline-start: 3.5rem; }
+}
+
+.lesson-list li {
+  counter-increment: lesson;
+  display: flex; align-items: baseline; gap: .7rem;
+  padding-block: .6rem; border-bottom: 1px solid rgba(255,255,255,.07);
+  line-height: 1.9; color: rgba(255,255,255,.84);
+}
+.lesson-list li::before {
+  content: counter(lesson, fa-plain);
+  flex: none; min-width: 1.4rem;
+  font-weight: 800; color: var(--firooze-light);
+}
+
+.curriculum-note { margin-top: 1.25rem; font-size: .95rem; color: rgba(255,255,255,.55); }
+
+/* ---------- Course page: sectioned layout (v2) ---------- */
+.course-sec {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 2.25rem;
+}
+.sec-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem; }
+.sec-index {
+  flex: none; font-family: Lalezar, Vazirmatn, sans-serif; font-size: 1rem; line-height: 1;
+  color: var(--lapis-950); background: var(--firooze-light);
+  padding: .45rem .7rem; border-radius: 99px;
+}
+.sec-head h2 {
+  font-family: Lalezar, Vazirmatn, sans-serif; font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+  line-height: 1.4; color: #fff;
+}
+
+/* About: pull quote + body */
+.about-grid { display: grid; gap: 1.5rem; }
+@media (min-width: 768px) { .about-grid { grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: start; } }
+.pull {
+  font-family: Lalezar, Vazirmatn, sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  line-height: 1.9; color: var(--saffron);
+  padding-inline-start: 1.1rem; border-inline-start: 3px solid var(--saffron);
+}
+.about-note { margin-top: 1rem; line-height: 2.05; color: rgba(255,255,255,.7); }
+.about-body p { line-height: 2.1; color: rgba(255,255,255,.78); }
+.about-body p + p { margin-top: .85rem; }
+
+/* Audience: 2 x 2 tiles */
+.audience-grid { display: grid; gap: .9rem; }
+@media (min-width: 640px) { .audience-grid { grid-template-columns: 1fr 1fr; } }
+.aud-card {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1.25rem 1.3rem; border-radius: 1.5rem;
+  background: rgba(16,27,82,.55); border: 1px solid rgba(255,255,255,.08);
+  line-height: 2; color: rgba(255,255,255,.82);
+}
+.aud-card::before {
+  content: ""; flex: none; width: 14px; height: 16px; margin-top: .75rem;
+  clip-path: var(--hex); background: var(--firooze);
+}
+
+/* Format: feature tiles */
+.feature-grid { display: grid; gap: .9rem; }
+@media (min-width: 768px) { .feature-grid { grid-template-columns: repeat(3, 1fr); } }
+.feature {
+  padding: 1.4rem 1.35rem; border-radius: 1.5rem;
+  background: linear-gradient(170deg, rgba(34,52,138,.55), rgba(16,27,82,.55));
+  border: 1px solid rgba(255,255,255,.08);
+}
+.feature h3 { font-weight: 800; font-size: 1.1rem; color: var(--firooze-light); line-height: 1.7; }
+.feature p { margin-top: .4rem; line-height: 2; color: rgba(255,255,255,.74); }
