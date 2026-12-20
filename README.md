@@ -1,6 +1,6 @@
-# هفت‌سو (Haftsoo)
+# Haftsoo
 
-A static Persian-language (RTL) website for Haftsoo, an educational platform for courses and digital books. The tagline is «یادگیری، به شیرینی بازی».
+A static Persian-language (RTL) website for Haftsoo, an educational platform for courses and digital books. Its tagline means "Learning, as sweet as a game".
 
 ## Project structure
 
