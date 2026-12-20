@@ -460,3 +460,8 @@ body { background: var(--lapis-950); }
   .book, .float-hex, .soon__hexes span, .course-hero__badge::before { animation: none !important; }
 }
 .toc-mobile[open] .acc-chev { transform: rotate(180deg); background: rgba(245,184,46,.14); }
+
+/* Contact page: channel values are links */
+.channel h3 { margin-top: 1.25rem; font-family: Lalezar, Vazirmatn, sans-serif; font-size: 1.6rem; line-height: 1.5; color: #fff; }
+.channel .val a { color: inherit; text-decoration: none; border-bottom: 1px dashed var(--line); unicode-bidi: isolate; }
+.channel .val a:hover, .channel .val a:focus-visible { color: var(--saffron); border-color: currentColor; }
