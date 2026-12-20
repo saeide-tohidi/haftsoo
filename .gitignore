@@ -1,3 +1,26 @@
+# macOS
 .DS_Store
+._*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Environment and secrets
+.env
+.env.*
+
+# Logs
+*.log
