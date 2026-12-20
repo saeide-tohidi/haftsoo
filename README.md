@@ -37,3 +37,7 @@ python3 tools/build_products.py ai-roadmap   # build one product
 The build uses only the Python standard library. Optional fields (price, cover image, purchase link, and others) are documented at the top of `tools/build_products.py`. Fields that are left out are not rendered.
 
 The header and footer of generated pages come from `tools/site_shell.py`. If you change the navigation in the hand-written pages (`courses/index.html`, `general/*.html`), make the same change there.
+
+## License
+
+Copyright (c) 2026 Haftsoo. All rights reserved. See [LICENSE](LICENSE).
