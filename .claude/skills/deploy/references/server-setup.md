@@ -10,7 +10,7 @@ Read-only. Safe to run at any time.
 . /etc/os-release; echo "$PRETTY_NAME"; nproc; free -h; df -h /
 docker --version; docker compose version          # missing => first-time setup
 docker ps -a --format '{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
-ss -tlnp                                           # is 8080 (or 80/443) already taken?
+ss -tlnp                                           # are 80/443/8080 taken by something else?
 ufw status; ls -la / /opt /srv
 cd /project/haftsoo 2>/dev/null && git status -sb && git remote -v && git log --oneline -3
 [ -f /var/run/reboot-required ] && echo REBOOT_REQUIRED

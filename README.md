@@ -11,7 +11,8 @@ content/products/   Product data (JSON) used to generate detail pages
 assets/             CSS, JavaScript, images (logo, favicon)
 tools/              Python build scripts for generated pages
 Dockerfile          nginx image that serves the site
-docker-compose.yml  Runs the site on port 8080
+docker-compose.yml  web (nginx, localhost:8080) + caddy (HTTPS on 80/443)
+Caddyfile           HTTPS for haftsoo.com; redirects www and HTTP
 nginx.conf          Routing (serves general/index.html at /)
 ```
 
@@ -20,10 +21,10 @@ nginx.conf          Routing (serves general/index.html at /)
 With Docker:
 
 ```sh
-docker compose up --build
+docker compose up --build web
 ```
 
-Then open http://localhost:8080.
+Then open http://localhost:8080. In production, Caddy serves the site at https://haftsoo.com with an automatic Let's Encrypt certificate. `www` and plain HTTP redirect there.
 
 ## Product pages
 

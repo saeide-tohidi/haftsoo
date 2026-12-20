@@ -1,12 +1,12 @@
 # Haftsoo
 
-Static Persian (RTL) website for the Haftsoo educational platform, served by nginx in Docker. See `README.md` for the structure.
+Static Persian (RTL) website for the Haftsoo educational platform, served by nginx in Docker, with Caddy in front for HTTPS at https://haftsoo.com. See `README.md` for the structure.
 
 ## Working on the site
 - Hand-written pages: `general/*.html`, `courses/index.html`. Styles and scripts: `assets/`.
 - Product pages (`courses/<slug>.html`) are generated. Edit `content/products/<slug>.json`, then run `python3 tools/build_products.py`, and commit both the JSON and the generated HTML. Do not hand-edit generated pages.
 - Navigation is duplicated in the hand-written pages and in `tools/site_shell.py`. Change both together.
-- Run locally with `docker compose up --build`, then open http://localhost:8080.
+- Run locally with `docker compose up --build web`, then open http://localhost:8080. (Leave out `caddy` locally: it would try to get real certificates for haftsoo.com.)
 
 ## Git
 - Default branch is `main`, pushed to `https://github.com/saeide-tohidi/haftsoo.git`.

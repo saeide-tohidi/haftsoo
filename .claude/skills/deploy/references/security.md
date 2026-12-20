@@ -36,5 +36,5 @@ exec env SSH_ASKPASS=/ABS/PATH/askpass.sh SSH_ASKPASS_REQUIRE=force DISPLAY=none
 1. **Switch to SSH key login.** Add a dedicated public key to `/root/.ssh/authorized_keys`, confirm that key login works, then (separately, with approval) set `PasswordAuthentication no`. After that, `serverdata.txt` no longer needs the password. Rotate the current password, since it has been stored in plaintext.
 2. **Non-root deploy user.** Create a `deploy` user in the `docker` group and deploy as that user. Note that membership in the `docker` group is effectively root access, so this limits mistakes, not attackers.
 3. **Firewall.** ufw is currently inactive. Before enabling it, allow SSH first (`ufw allow 22/tcp`), then the web ports. Remember that Docker-published ports bypass ufw. To restrict a container port, bind it to `127.0.0.1` in Compose and front it with a proxy.
-4. **TLS.** The site is served over plain HTTP on port 8080. For production with a domain, serve it on 80/443 with a certificate (for example a Caddy or nginx+certbot container in front of `web`, with `web` bound to `127.0.0.1:8080`). This needs a domain name from the user.
+4. **TLS.** Done with Caddy (see `docker-deployment.md`). If you enable ufw, allow 22, 80 and 443 (TCP) and 443/udp.
 5. **Updates.** `unattended-upgrades` is active. Leave it on. Rebuild the image with `--pull` periodically.

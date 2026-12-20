@@ -22,8 +22,9 @@ If `serverdata.txt` is missing or a field is empty, stop and ask. Do not guess v
 ## Architecture (verify before relying on it)
 
 - Static HTML/CSS/JS, Persian RTL. No backend, database, Redis, workers or migrations.
-- One Compose service, `web`: an `nginx:1.27-alpine` image built from `Dockerfile`. It copies `assets/`, `courses/` and `general/` into the image. Routing is in `nginx.conf`.
-- `docker-compose.yml` publishes container port 80 on host port **8080**.
+- `web`: an `nginx:1.27-alpine` image built from `Dockerfile`. It copies `assets/`, `courses/` and `general/` into the image. Routing is in `nginx.conf`. Published only on `127.0.0.1:8080` (not reachable from the internet).
+- `caddy`: `caddy:2-alpine` on ports 80 and 443. It serves https://haftsoo.com by proxying to `web:80`, gets and renews Let's Encrypt certificates automatically, and redirects HTTP→HTTPS and `www`→apex. Config: `Caddyfile`. Certificates live in the named volume `haftsoo_caddy_data`. Never delete it: reissuing many times hits Let's Encrypt rate limits.
+- DNS: `haftsoo.com` and `www.haftsoo.com` A records at ArvanCloud point straight at the server (ArvanCloud proxy off). If the proxy is turned on, ArvanCloud must pass `http://…/.well-known/acme-challenge/` through to the server, or renewals fail.
 - Product pages (`courses/*.html`) are generated locally by `python3 tools/build_products.py` and committed. The server does not run the build.
 
 At the start of every run, re-read `Dockerfile`, `docker-compose.yml` and `nginx.conf`. If services, volumes, env files or a database have been added, stop and update this skill and its references before deploying.
@@ -41,7 +42,7 @@ Use the **deployment-auditor** agent, or run the checks in `references/server-se
 - **No Docker** → first-time setup: follow `references/server-setup.md`, then continue.
 - **Docker ready, `/project/haftsoo` missing** → first deployment.
 - **`/project/haftsoo` exists** → update. Audit it first: `git status` must be clean, the branch must be `main`, and the remote must be the repository above. If anything differs, stop and report it. Never overwrite it.
-- **Anything unexpected** (other containers, something else on port 8080, a dirty checkout) → stop and report.
+- **Anything unexpected** (other containers, something else on ports 80/443/8080, a dirty checkout) → stop and report.
 
 ### 3. Approval gate
 Before the **first** deployment, and before any deployment that changes ports, services, volumes or the server itself, show the user:
@@ -56,16 +57,17 @@ Run the commands in `references/docker-deployment.md#deploy`. In short: record t
 Use the **deployment-verifier** agent, or the checklist below. If verification fails, go to Failure handling.
 
 ## Verification checklist
-- [ ] `docker compose ps`: `web` is `running` (and `healthy` if a healthcheck exists)
-- [ ] `docker compose logs --tail=50 web` shows no errors
+- [ ] `docker compose ps`: `web` and `caddy` are `running`
+- [ ] `docker compose logs --tail=50 web caddy` shows no errors (Caddy certificate errors show as `"level":"error"`)
 - [ ] On the server, `curl -fsS -o /dev/null -w '%{http_code}' http://localhost:8080/` returns `200`
 - [ ] `/courses/`, `/general/about`, `/courses/ai-roadmap` and `/assets/css/site.css` return `200`
 - [ ] `/index.html` returns `301` to `/`
-- [ ] From the internet, `http://<server>:8080/` returns `200` (run this from the local machine)
+- [ ] From the local machine: `https://haftsoo.com/` returns `200` with a valid certificate (no `-k`); `http://haftsoo.com/` returns `308` to https; `https://www.haftsoo.com/` returns `301` to `https://haftsoo.com/`
+- [ ] From the local machine, `http://<server>:8080/` is **not** reachable
 - [ ] The deployed commit on the server (`git rev-parse --short HEAD`) equals the target commit
 
 ## Safety rules
-- Never run `docker compose down -v`, `docker volume rm`, `docker system prune -a`, or `git reset --hard`/`git clean` on the server.
+- Never run `docker compose down -v`, `docker volume rm` (especially `haftsoo_caddy_data`, which holds the certificates), `docker system prune -a`, or `git reset --hard`/`git clean` on the server.
 - Never pull from a branch other than `main` unless the user names it; use `git merge --ff-only`, never a merge commit or a force.
 - Never deploy uncommitted or unpushed local code. The server only ever builds what is on GitHub.
 - Never overwrite or recreate an env file, volume or database on the server.

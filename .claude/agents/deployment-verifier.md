@@ -20,7 +20,15 @@ for p in / /courses/ /courses/ai-roadmap /general/about /general/contact /genera
 curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://localhost:8080/index.html   # expect 301 to /
 ```
 
-From the local machine, the external check: read the host from `serverdata.txt` inside the command, without echoing it, then `curl` port 8080 `/`. Expect `200`.
+From the local machine (external checks):
+```sh
+curl -s -o /dev/null -w '%{http_code}\n' https://haftsoo.com/                       # 200, valid certificate (never use -k here)
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://haftsoo.com/         # 308 -> https://haftsoo.com/
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://www.haftsoo.com/   # 301 -> https://haftsoo.com/
+```
+Also check that port 8080 is **not** reachable from outside: read the host from `serverdata.txt` inside the command, without echoing it, and expect `curl -m 5 http://<host>:8080/` to fail.
+
+Also include `docker compose logs --tail=30 caddy` in the server checks.
 
 Use only GET requests. Don't submit forms or trigger anything that sends email, SMS or payments.
 

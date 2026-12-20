@@ -6,9 +6,10 @@
 |---|---|
 | Checkout | `/project/haftsoo` (a clone of `https://github.com/saeide-tohidi/haftsoo.git`, branch `main`) |
 | Compose project | `haftsoo` (the directory name) |
-| Service | `web`, image `haftsoo-web`, restart `unless-stopped` |
-| Port | host `8080` → container `80` |
-| Volumes / database / env file | none |
+| Services | `web` (image `haftsoo-web`) and `caddy` (`caddy:2-alpine`), both restart `unless-stopped` |
+| Ports | `caddy`: 80, 443 (TCP and UDP) public; `web`: `127.0.0.1:8080` only |
+| Volumes | `haftsoo_caddy_data` (certificates: never delete), `haftsoo_caddy_config` |
+| Database / env file | none |
 | Deploy log | `/project/haftsoo/.deploy-history` (untracked; kept by `git merge --ff-only`) |
 
 ## First deployment
@@ -57,7 +58,7 @@ docker image prune -f
 
 Current state, last reviewed 2026-12-20:
 - `restart: unless-stopped`: good.
-- No volumes and no database. Nothing persistent can be lost by recreating the container.
+- No database. The only persistent data is Caddy's certificates in `haftsoo_caddy_data`; recreating containers keeps it, and `down -v` would delete it.
 - No `healthcheck`. `docker compose ps` only shows `running`, so the verifier relies on `curl`. Optional addition:
   ```yaml
       healthcheck:
@@ -66,8 +67,9 @@ Current state, last reviewed 2026-12-20:
         timeout: 5s
         retries: 3
   ```
-- Port 8080 is published on all interfaces, and there is no TLS. For a public site behind a domain, see `security.md` (serve on 80/443 or put a TLS-terminating proxy in front).
-- Images: nginx is pinned to `1.27-alpine` (a minor-version tag). Rebuild periodically with `docker compose build --pull` to pick up security patches.
+- HTTPS is handled by Caddy (`Caddyfile`). `web` is bound to `127.0.0.1:8080`, so it can't be reached from the internet. Changing `Caddyfile` only needs `docker compose up -d` (it recreates `caddy` when the file changes) or `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
+- On the first HTTPS deploy, Caddy needs ports 80 and 443 reachable from the internet and DNS pointing at the server. Watch `docker compose logs -f caddy` for `certificate obtained successfully`.
+- Images: nginx is pinned to `1.27-alpine` and Caddy to `2-alpine`. Pick up security patches periodically with `docker compose build --pull && docker compose pull caddy && docker compose up -d`.
 
 ## When the project grows
 

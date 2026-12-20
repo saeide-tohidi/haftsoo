@@ -1,0 +1,10 @@
+# HTTPS front for the site. Caddy gets and renews the Let's Encrypt
+# certificates automatically and redirects HTTP to HTTPS on its own.
+
+haftsoo.com {
+	reverse_proxy web:80
+}
+
+www.haftsoo.com {
+	redir https://haftsoo.com{uri} permanent
+}

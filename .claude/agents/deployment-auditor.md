@@ -16,7 +16,7 @@ Check:
 Report concisely:
 - **State**: one of `needs-setup`, `first-deploy`, `update`, `blocked`
 - **Target commit** and **currently deployed commit**
-- **Blockers / surprises**: dirty trees, diverged history, a wrong branch or remote, another process on port 8080, unknown containers, a host-key mismatch, low disk (< 2 GB free)
+- **Blockers / surprises**: dirty trees, diverged history, a wrong branch or remote, another process on ports 80/443/8080, unknown containers, a host-key mismatch, low disk (< 2 GB free)
 - **Facts** the next step needs (Docker and Compose versions, free disk)
 
 Do not print environment variables, `.env` contents or `docker inspect` output.
