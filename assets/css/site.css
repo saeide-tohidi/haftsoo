@@ -175,7 +175,7 @@ body { background: var(--lapis-950); }
 /* ---------- Footer ---------- */
 .site-foot { position: relative; margin-top: 2rem; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, rgba(16,27,82,.6)); }
 .foot-inner { display: grid; gap: 2.5rem; padding-block: 3.5rem 2.5rem; }
-@media (min-width: 768px) { .foot-inner { grid-template-columns: 1.6fr 1fr 1fr; } }
+@media (min-width: 768px) { .foot-inner { grid-template-columns: 1.6fr 1fr 1fr auto; } }
 .foot-brand .row { display: flex; align-items: center; gap: .65rem; }
 .foot-brand img { width: 40px; height: 40px; }
 .foot-brand .name { font-family: Lalezar, Vazirmatn, sans-serif; font-size: 1.7rem; line-height: 1; padding-top: .2em; }
@@ -184,6 +184,9 @@ body { background: var(--lapis-950); }
 .foot-col ul { margin-top: 1rem; display: grid; gap: .65rem; }
 .foot-col a { color: var(--text-3); transition: color .2s ease; }
 .foot-col a:hover, .foot-col a[aria-current="page"] { color: var(--saffron); }
+/* Enamad trust seal: white tile keeps the logo legible on the dark footer */
+.foot-seal { justify-self: start; align-self: start; padding: .5rem; border-radius: 1rem; background: #fff; }
+.foot-seal img { display: block; max-width: 125px; height: auto; }
 .foot-bottom {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
   padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--text-3);
